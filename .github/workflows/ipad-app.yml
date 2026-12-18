@@ -9,6 +9,9 @@ on:
     paths: ["index.html", "ios/**", ".github/workflows/ipad-app.yml"]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   ipad:
     runs-on: macos-15
@@ -63,3 +66,11 @@ jobs:
           name: Peekaboo-iPad-app
           path: Peekaboo.ipa
           retention-days: 30
+
+      - name: Publish as the latest download
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete ipad-app --yes --cleanup-tag || true
+          gh release create ipad-app Peekaboo.ipa --title "Peekaboo iPad app (build ${{ github.run_number }})" \
+            --notes "Download Peekaboo.ipa and install it with Sideloadly using your Apple ID. See the README for steps. Built from ${{ github.sha }}." --latest
