@@ -300,7 +300,7 @@ function setAnimal(a){
 }
 function cls(c){animalEl.className="animal "+c}
 
-/* waiting: wiggle 0.6 s, rest 1.2 s; soft knock every third wiggle */
+/* waiting: wiggle 0.6 s, rest 1.2 s, a knock with every wiggle */
 function startWaiting(){
   phase="wait";waitStart=Date.now();stage.classList.remove("open");
   wiggleCount=0;clearInterval(wiggleTimer);
@@ -313,9 +313,9 @@ function startWaiting(){
       panel.classList.remove("wiggle","wiggle-hard");void panel.offsetWidth;
       panel.classList.add(hard?"wiggle-hard":"wiggle");
     }
-    const first=wiggleCount===0;wiggleCount++;
-    if(idle>30000){hint.classList.add("show");if(Date.now()-lastKnock>10000){play("door_knock",.9);lastKnock=Date.now()}}
-    else if(first||wiggleCount%3===1){play("door_knock",.8);lastKnock=Date.now()}
+    wiggleCount++;
+    if(idle>30000)hint.classList.add("show");
+    play("door_knock",.8);lastKnock=Date.now(); // knock with every shake
     wiggleTimer=setTimeout(tick,period());
   };
   wiggleTimer=setTimeout(tick,round>0?100:700); // a new door knocks right away
