@@ -1,0 +1,11 @@
+{
+  "appId": "com.jefinson.peekaboo",
+  "appName": "Peekaboo",
+  "webDir": "www",
+  "backgroundColor": "#bfe8ff",
+  "ios": {
+    "contentInset": "never",
+    "scrollEnabled": false,
+    "backgroundColor": "#bfe8ff"
+  }
+}
