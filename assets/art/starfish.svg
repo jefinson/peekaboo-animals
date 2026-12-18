@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+<g stroke="#3b2a20" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+
+<polygon points="200,50 247,160 366,171 276,250 303,367 200,305 97,367 124,250 34,171 153,160" fill="#ffb84d" stroke-width="22"/>
+<polygon points="200,50 247,160 366,171 276,250 303,367 200,305 97,367 124,250 34,171 153,160" fill="#ffb84d" stroke="#ffb84d" stroke-width="8"/>
+<g fill="#ffe0a3" stroke="none"><circle cx="200" cy="95" r="9"/><circle cx="320" cy="185" r="9"/><circle cx="280" cy="330" r="9"/><circle cx="120" cy="330" r="9"/><circle cx="80" cy="185" r="9"/></g>
+<path d="M180 245 Q200 263.0 220 245" fill="none" stroke-width="6"/>
+<circle cx="170" cy="210" r="15" fill="#3b2a20"/><circle cx="230" cy="210" r="15" fill="#3b2a20"/>
+
+</g>
+<g fill="#ffffff" stroke="none"><circle cx="175.1" cy="204.9" r="5.5"/><circle cx="235.1" cy="204.9" r="5.5"/></g><g fill="#ff9aa8" opacity="0.6" stroke="none"><circle cx="145" cy="245" r="12"/><circle cx="255" cy="245" r="12"/></g>
+<g class="wave-arm" opacity="0" stroke="#3b2a20" stroke-linecap="round" stroke-linejoin="round">
+<path d="M262 292 Q300 270 318 222" fill="none" stroke-width="36"/><path d="M262 292 Q300 270 318 222" fill="none" stroke="#ffb84d" stroke-width="22"/><circle cx="320" cy="214" r="22" fill="#ffb84d" stroke-width="7"/>
+</g>
+</svg>

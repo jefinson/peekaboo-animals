@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 700">
+
+<g stroke="#3b2a20" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"><path d="M100 470 Q100 440 130 440 H470 Q500 440 500 470 Z" fill="#2e1f17"/></g>
+<circle cx="160" cy="462" r="16" fill="#ffd23f" stroke="#3b2a20" stroke-width="4"/><circle cx="195" cy="455" r="16" fill="#ffd23f" stroke="#3b2a20" stroke-width="4"/><circle cx="232" cy="460" r="16" fill="#ffd23f" stroke="#3b2a20" stroke-width="4"/><circle cx="268" cy="452" r="16" fill="#ffd23f" stroke="#3b2a20" stroke-width="4"/><circle cx="305" cy="458" r="16" fill="#ffd23f" stroke="#3b2a20" stroke-width="4"/><circle cx="340" cy="452" r="16" fill="#ffd23f" stroke="#3b2a20" stroke-width="4"/><circle cx="376" cy="459" r="16" fill="#ffd23f" stroke="#3b2a20" stroke-width="4"/><circle cx="410" cy="455" r="16" fill="#ffd23f" stroke="#3b2a20" stroke-width="4"/><circle cx="442" cy="463" r="16" fill="#ffd23f" stroke="#3b2a20" stroke-width="4"/>
+<g fill="#fff6b8" opacity="0.8"><path d="M300 380 l8 22 22 8 -22 8 -8 22 -8 -22 -22 -8 22 -8 Z"/><path d="M200 400 l5 14 14 5 -14 5 -5 14 -5 -14 -14 -5 14 -5 Z"/><path d="M410 395 l5 14 14 5 -14 5 -5 14 -5 -14 -14 -5 14 -5 Z"/></g>
+
+</svg>
