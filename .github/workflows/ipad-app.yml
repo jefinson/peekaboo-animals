@@ -28,7 +28,7 @@ jobs:
           cd native
           npm init -y > /dev/null
           npm install @capacitor/core @capacitor/cli @capacitor/ios
-          npx cap add ios --packagemanager SPM
+          npx cap add ios --packagemanager CocoaPods
           npx cap sync ios
 
       - name: iPad settings and icon
