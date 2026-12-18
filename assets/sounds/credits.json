@@ -1,0 +1,92 @@
+[
+ {
+  "file": "dog.mp3",
+  "source": "Friendly Small dog bark (1) by Yodguard",
+  "url": "https://pixabay.com/sound-effects/film-special-effects-friendly-small-dog-bark-1-535470/",
+  "licence": "Pixabay Content License (no attribution required)"
+ },
+ {
+  "file": "cat.mp3",
+  "source": "Cartoon Cat Meow by DRAGON-STUDIO",
+  "url": "https://pixabay.com/sound-effects/nature-cartoon-cat-meow-487661/",
+  "licence": "Pixabay Content License (no attribution required)"
+ },
+ {
+  "file": "cow.mp3",
+  "source": "Cow Moo 1 by DRAGON-STUDIO",
+  "url": "https://pixabay.com/sound-effects/nature-cow-moo-1-472361/",
+  "licence": "Pixabay Content License (no attribution required)"
+ },
+ {
+  "file": "duck.mp3",
+  "source": "Duck quacking by freesound_community",
+  "url": "https://pixabay.com/sound-effects/nature-duck-quacking-37392/",
+  "licence": "Pixabay Content License (no attribution required)"
+ },
+ {
+  "file": "sheep.mp3",
+  "source": "Sheep baa - friendly sheep by ejah_music",
+  "url": "https://pixabay.com/sound-effects/nature-sheep-baa-friendly-sheep-457177/",
+  "licence": "Pixabay Content License (no attribution required)"
+ },
+ {
+  "file": "pig.mp3",
+  "source": "oink by freesound_community",
+  "url": "https://pixabay.com/sound-effects/nature-oink-40664/",
+  "licence": "Pixabay Content License (no attribution required)"
+ },
+ {
+  "file": "horse.mp3",
+  "source": "Gentle Horse Whinny by DRAGON-STUDIO",
+  "url": "https://pixabay.com/sound-effects/nature-gentle-horse-whinny-499650/",
+  "licence": "Pixabay Content License (no attribution required)"
+ },
+ {
+  "file": "chicken.mp3",
+  "source": "Chicken clucking & bawking by cartoon_music",
+  "url": "https://pixabay.com/sound-effects/film-special-effects-chicken-clucking-amp-bawking-521701/",
+  "licence": "Pixabay Content License (no attribution required)"
+ },
+ {
+  "file": "lion.mp3",
+  "source": "Cartoon Lion Roar by DRAGON-STUDIO",
+  "url": "https://pixabay.com/sound-effects/film-special-effects-cartoon-lion-roar-487672/",
+  "licence": "Pixabay Content License (no attribution required)"
+ },
+ {
+  "file": "elephant.mp3",
+  "source": "Elephant Trumpeting by DRAGON-STUDIO",
+  "url": "https://pixabay.com/sound-effects/nature-elephant-trumpeting-494313/",
+  "licence": "Pixabay Content License (no attribution required)"
+ },
+ {
+  "file": "say_<animal>.mp3",
+  "source": "Kokoro TTS voice Bella (af_bella), speed 0.8, pitch x1.09",
+  "url": "https://github.com/thewh1teagle/kokoro-onnx",
+  "licence": "Apache 2.0 model; output made for this game"
+ },
+ {
+  "file": "door_knock.mp3",
+  "source": "Knocking on a Door by thecluegeek (Freesound 140841)",
+  "url": "https://freesound.org/people/thecluegeek/sounds/140841/",
+  "licence": "CC0"
+ },
+ {
+  "file": "door_creak.mp3",
+  "source": "Wood Creak by TimPryor (Freesound 188606)",
+  "url": "https://freesound.org/people/TimPryor/sounds/188606/",
+  "licence": "CC BY 3.0 (credit: TimPryor)"
+ },
+ {
+  "file": "lock_click.mp3",
+  "source": "Synthesized for this game",
+  "url": "",
+  "licence": "Ours"
+ },
+ {
+  "file": "reveal_chime.mp3",
+  "source": "Synthesized for this game",
+  "url": "",
+  "licence": "Ours"
+ }
+]
