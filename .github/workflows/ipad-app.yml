@@ -27,7 +27,7 @@ jobs:
           cp ios/capacitor.config.json native/
           cd native
           npm init -y > /dev/null
-          npm install @capacitor/core @capacitor/cli @capacitor/ios
+          npm install @capacitor/core@8 @capacitor/cli@8 @capacitor/ios@8
           npx cap add ios --packagemanager CocoaPods
           npx cap sync ios
 
