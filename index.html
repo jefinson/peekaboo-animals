@@ -588,7 +588,7 @@ let phase="wait"; // wait | busy | play | bye | night
 let round=0,met=[],current=null,replays=0;
 let timers=[];function later(ms,f){const t=setTimeout(f,ms);timers.push(t);return t}
 function clearTimers(){timers.forEach(clearTimeout);timers=[]}
-let lastInput=Date.now(),wiggleCount=0,wiggleTimer=null,idleTimer=null,lastKnock=0;
+let lastInput=Date.now(),waitStart=Date.now(),wiggleCount=0,wiggleTimer=null,idleTimer=null,lastKnock=0;
 
 function svgFor(a){return document.getElementById("tpl-"+a).innerHTML}
 
@@ -600,30 +600,30 @@ function cls(c){animalEl.className="animal "+c}
 
 /* waiting: wiggle 0.6 s, rest 1.2 s; soft knock every third wiggle */
 function startWaiting(){
-  phase="wait";stage.classList.remove("open");
+  phase="wait";waitStart=Date.now();stage.classList.remove("open");
   wiggleCount=0;clearInterval(wiggleTimer);
   const period=()=>document.body.classList.contains("is-evening")?2600:1800;
   const tick=()=>{
     if(phase!=="wait")return;
-    const idle=Date.now()-lastInput;
+    const idle=Date.now()-Math.max(lastInput,waitStart);
     const hard=idle>8000;
     if(!reduce.matches){
       panel.classList.remove("wiggle","wiggle-hard");void panel.offsetWidth;
       panel.classList.add(hard?"wiggle-hard":"wiggle");
     }
-    wiggleCount++;
+    const first=wiggleCount===0;wiggleCount++;
     if(idle>30000){hint.classList.add("show");if(Date.now()-lastKnock>10000){play("door_knock",.9);lastKnock=Date.now()}}
-    else if(wiggleCount%3===0){play("door_knock",.7);lastKnock=Date.now()}
+    else if(first||wiggleCount%3===1){play("door_knock",.8);lastKnock=Date.now()}
     wiggleTimer=setTimeout(tick,period());
   };
-  wiggleTimer=setTimeout(tick,700);
+  wiggleTimer=setTimeout(tick,round>0?100:700); // a new door knocks right away
 }
 function stopWaiting(){clearTimeout(wiggleTimer);panel.classList.remove("wiggle","wiggle-hard");hint.classList.remove("show")}
 
 /* idle watcher: 8 s knock-knock line once, 2 min goodnight */
 let saidKnock=false;
 function idleCheck(){
-  const idle=Date.now()-lastInput;
+  const idle=Date.now()-Math.max(lastInput,waitStart);
   if(phase==="wait"){
     if(idle>8000&&!saidKnock&&unlocked){saidKnock=true;play("door_knock",.9);lastKnock=Date.now();setTimeout(()=>{if(phase==="wait")play("say_knock")},900)}
     if(idle>120000){goodnight();}
@@ -670,7 +670,7 @@ function goodbye(){
     animalEl.innerHTML="";animalEl.className="animal";
     if(round>=S.len){later(700,goodnight);return}
     if(round>=S.len-2)document.body.classList.add("is-evening");
-    later(400,()=>{newDoorColour();startWaiting()});
+    later(200,()=>{newDoorColour();startWaiting()});
   });
 }
 
