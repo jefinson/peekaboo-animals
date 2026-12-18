@@ -10,7 +10,7 @@
 <meta name="theme-color" content="#bfe8ff">
 <meta name="format-detection" content="telephone=no">
 <title>Peekaboo Animals</title>
-<meta name="claude:search" content="A peekaboo toddler game for iPad. A shaking door on a little red house opens with one tap anywhere, a friendly cartoon animal pops out, makes its sound and a voice says its name. Ten farm and zoo animals, a goodnight scene, and a hidden grown-up menu.">
+<meta name="claude:search" content="A peekaboo toddler game for iPad. Six levels: a little house, a garden bush, a farm barn, a treasure chest under the sea, a snowy igloo and a jungle tree. Something shakes, one tap anywhere opens it, a friendly cartoon animal pops out, makes its sound and a voice says its name. Ten animals per level, a home screen to pick a level, a goodnight scene, and a hidden grown-up menu.">
 <!--PWA_LINKS-->
 <style>
 :root{--door:#4fb3ff;--door-dark:#2f8fdd;--ink:#3b2a20}
@@ -56,7 +56,7 @@ body.is-night .stage{filter:brightness(.55) saturate(.8)}
 body.is-evening .panel.wiggle{animation-duration:.9s}
 @keyframes wiggle{0%,100%{transform:rotate(0)}20%{transform:rotate(-2.5deg)}40%{transform:rotate(2.5deg)}60%{transform:rotate(-1.8deg)}80%{transform:rotate(1.2deg)}}
 @keyframes wiggleHard{0%,100%{transform:rotate(0)}12%{transform:rotate(-4deg) translateX(-1%)}28%{transform:rotate(4deg) translateX(1%)}44%{transform:rotate(-3.5deg)}60%{transform:rotate(3deg)}76%{transform:rotate(-1.5deg)}}
-.stage.open .panel{transform:rotateY(-105deg)}
+.lv-house .stage.open .panel{transform:rotateY(-105deg)}
 .lock{position:absolute;left:70%;top:66.04%;width:20%;height:23.68%;overflow:visible}
 .lock svg{width:100%;height:100%;display:block;overflow:visible}
 .lock.pop{animation:lockpop .45s ease-in forwards}
@@ -130,6 +130,95 @@ body.is-evening .panel.wiggle{animation-duration:.9s}
 .actions .primary{background:#e8402f;color:#fff}
 .credit{margin-top:14px;font-size:13px;color:#7a6a5d;line-height:1.4}
 
+/* ---------- levels 2-6 ---------- */
+.scenery{position:absolute;left:0;right:0;bottom:20vh;height:30vh;pointer-events:none;transition:filter 3s}
+.scenery svg{width:100%;height:100%;display:block}
+body.is-night .scenery{filter:brightness(.45) saturate(.7)}
+.grass{background:var(--ground,#7ed957);border-top-color:var(--ground-edge,#5cbf3d)}
+.lv-farm{--ground:#9bd462;--ground-edge:#7cbd45}
+.lv-sea{--ground:#f4d58d;--ground-edge:#e0b960}
+.lv-snow{--ground:#f7fcff;--ground-edge:#cfe6f5}
+.lv-jungle{--ground:#4caf50;--ground-edge:#3a9440}
+.lv-sea .sky:not(.evening):not(.night){background:linear-gradient(#57c4f5,#1e8fd8 80%)}
+.lv-sea .sun,.lv-sea .cloud{display:none}
+.lv-snow .sky:not(.evening):not(.night){background:linear-gradient(#bfe3fb,#eef8ff 75%)}
+.lv-jungle .sky:not(.evening):not(.night){background:linear-gradient(#8fd6ff,#dff6e8 75%)}
+.fx-layer{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.bubble{position:absolute;bottom:-6vmin;border-radius:50%;border:.5vmin solid #ffffffcc;background:#ffffff22;animation:rise linear infinite}
+@keyframes rise{to{transform:translateY(-110vh) translateX(3vmin)}}
+.flake{position:absolute;top:-4vmin;border-radius:50%;background:#fff;box-shadow:0 0 .6vmin #fff;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(110vh) translateX(-4vmin)}}
+.leaf-fall{position:absolute;width:4vmin;height:2.4vmin;border-radius:0 100% 0 100%;background:#5cbf3d;border:.4vmin solid #3b2a20;pointer-events:none;z-index:6;animation:leaffall 1.6s ease-in forwards}
+@keyframes leaffall{0%{opacity:0;transform:translate(0,0) rotate(0)}15%{opacity:1}100%{opacity:0;transform:translate(var(--dx),22vh) rotate(260deg)}}
+
+/* layers drawn on the whole 600x700 stage but kept inside the doorway so the animal can pass in front */
+.full{position:absolute;left:-57.143%;top:-108.723%;width:214.286%;height:218.069%;pointer-events:none}
+.full>svg{width:100%;height:100%;display:block;overflow:visible}
+.front{z-index:3}
+.panel.two{perspective:900px}
+.panel.two>div{position:absolute;top:0;width:50%;height:100%;transition:transform .55s cubic-bezier(.3,1.3,.6,1)}
+.panel.two>div>svg{width:100%;height:100%;display:block;overflow:visible}
+.panel.two .door-l{left:0;transform-origin:left center}
+.panel.two .door-r{left:50%;transform-origin:right center}
+.lock.mid{left:40%;top:40%;z-index:4}
+/* barn: two doors swing open */
+.lv-farm .panel{transform-origin:center bottom}
+.lv-farm .stage.open .door-l{transform:rotateY(-100deg)}
+.lv-farm .stage.open .door-r{transform:rotateY(100deg)}
+/* garden: the bush shakes, squashes down, the animal pops up behind it, then hops out in front */
+.lv-garden .panel{transform-origin:50% 96%;transition:transform .45s cubic-bezier(.3,1.5,.5,1)}
+.lv-garden .panel.wiggle{animation:rustle .6s ease-in-out}
+.lv-garden .panel.wiggle-hard{animation:rustleHard .8s ease-in-out}
+@keyframes rustle{0%,100%{transform:none}20%{transform:rotate(-1.6deg) scaleY(1.02)}40%{transform:rotate(1.6deg) scaleX(1.02)}60%{transform:rotate(-1.1deg)}80%{transform:rotate(.8deg)}}
+@keyframes rustleHard{0%,100%{transform:none}12%{transform:rotate(-2.6deg) scale(1.03,.98)}28%{transform:rotate(2.6deg) scale(.98,1.03)}44%{transform:rotate(-2deg)}60%{transform:rotate(1.8deg)}76%{transform:rotate(-1deg)}}
+.lv-garden .stage.open .panel{transform:translateY(3%) scale(1.04,.9)}
+.lv-garden .animal.peek{transform:translateX(-50%) translateY(-66%) scale(.9) rotate(-8deg)}
+/* sea: the chest lid rattles, then flips open and the animal rises out */
+.lv-sea .panel{transform-origin:14.17% 65.43%;transition:transform .55s cubic-bezier(.3,1.4,.6,1);z-index:3}
+.lv-sea .panel.wiggle{animation:lidhop .6s ease-in-out}
+.lv-sea .panel.wiggle-hard{animation:lidhopHard .8s ease-in-out}
+@keyframes lidhop{0%,100%{transform:none}25%{transform:translateY(-1.2%) rotate(-1.5deg)}50%{transform:none}75%{transform:translateY(-.8%) rotate(-1deg)}}
+@keyframes lidhopHard{0%,100%{transform:none}15%{transform:translateY(-2%) rotate(-3deg)}35%{transform:none}55%{transform:translateY(-1.6%) rotate(-2deg)}75%{transform:none}}
+.lv-sea .stage.open .panel{transform:rotate(-40deg) translate(-3%,-2%)}
+.lv-sea .animal.peek{transform:translateX(-50%) translateY(-40%) scale(.9) rotate(-8deg)}
+.lv-sea .lock{left:40%;top:52%;z-index:4}
+/* snow: the ice block jiggles, then slides aside */
+.lv-snow .panel{transform-origin:50% 100%;transition:transform .55s cubic-bezier(.3,1.3,.6,1)}
+.lv-snow .stage.open .panel{transform:translate(-112%,2%) rotate(-8deg)}
+/* jungle: the leaf curtain sways, then bunches to the sides */
+.lv-jungle .panel{transform-origin:50% 0}
+.lv-jungle .panel.wiggle{animation:sway .6s ease-in-out}
+.lv-jungle .panel.wiggle-hard{animation:swayHard .8s ease-in-out}
+@keyframes sway{0%,100%{transform:none}25%{transform:skewX(2.5deg)}50%{transform:skewX(-2.5deg)}75%{transform:skewX(1.5deg)}}
+@keyframes swayHard{0%,100%{transform:none}15%{transform:skewX(4deg)}35%{transform:skewX(-4deg)}55%{transform:skewX(3deg)}75%{transform:skewX(-2deg)}}
+.lv-jungle .stage.open .door-l,.lv-jungle .stage.open .door-r{transform:scaleX(.16)}
+.lv-garden .paws,.lv-sea .paws{display:none}
+
+/* ---------- home screen ---------- */
+#home{position:fixed;inset:0;z-index:25;background:linear-gradient(#bfe8ff,#e9f8ff);display:flex;align-items:center;justify-content:center;padding:max(3vmin,env(safe-area-inset-top)) 3vmin max(3vmin,env(safe-area-inset-bottom));transition:opacity .5s}
+#home.hide{opacity:0;pointer-events:none}
+#home .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3vmin;width:min(96vw,150vh);max-height:94vh}
+@media (orientation:portrait){#home .grid{grid-template-columns:repeat(2,1fr);width:min(92vw,62vh)}}
+.lvcard{position:relative;border:0;padding:0;border-radius:4.5vmin;overflow:hidden;aspect-ratio:1/1;box-shadow:0 1.2vmin 0 #3b2a2033,inset 0 0 0 .8vmin #ffffffaa;background:var(--bg);animation:bob 3s ease-in-out infinite;cursor:pointer}
+.lvcard:nth-child(2){animation-delay:-.5s}.lvcard:nth-child(3){animation-delay:-1s}.lvcard:nth-child(4){animation-delay:-1.5s}.lvcard:nth-child(5){animation-delay:-2s}.lvcard:nth-child(6){animation-delay:-2.5s}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-1vmin)}}
+.lvcard.shake{animation:cardshake .7s ease-in-out}
+@keyframes cardshake{0%,100%{transform:none}20%{transform:rotate(-3deg)}40%{transform:rotate(3deg)}60%{transform:rotate(-2deg)}80%{transform:rotate(1.5deg)}}
+.lvcard.go{animation:cardgo .6s cubic-bezier(.3,1.6,.5,1) forwards}
+@keyframes cardgo{40%{transform:scale(1.12)}100%{transform:scale(1.06)}}
+.lvcard svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.fade{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:45;transition:opacity .35s}
+.fade.on{opacity:1}
+
+/* ---------- home button: hold 2 seconds ---------- */
+.homebtn{position:fixed;right:max(14px,env(safe-area-inset-right));top:max(14px,env(safe-area-inset-top));width:64px;height:64px;border-radius:50%;background:#ffffffb0;box-shadow:0 4px 0 #3b2a2022;z-index:30;display:none;touch-action:none}
+.in-level .homebtn{display:block}
+.homebtn svg{position:absolute;inset:0;width:100%;height:100%}
+.homebtn .hring{fill:none;stroke:#e8402f;stroke-width:6;stroke-linecap:round;stroke-dasharray:176;stroke-dashoffset:176;transform:rotate(-90deg);transform-origin:50% 50%}
+.homebtn.hold .hring{transition:stroke-dashoffset 2s linear;stroke-dashoffset:0}
+.homebtn.glow{animation:glow2 1.6s ease-in-out infinite}
+@keyframes glow2{50%{box-shadow:0 0 0 10px #fff6cf88}}
+
 @media (prefers-reduced-motion:reduce){
  .panel.wiggle,.panel.wiggle-hard,.cloud,.hint.show,.animal.out .bob{animation:none}
  .stage.open .panel{transform:none;opacity:0}
@@ -138,17 +227,44 @@ body.is-evening .panel.wiggle{animation-duration:.9s}
  .animal.peek{transform:translateX(-50%) scale(.85)}
  .animal.out,.animal.wave{transform:translateX(-50%) translateY(6%) scale(1.55)}
  .animal.wave .wave-arm{animation:none}
+ .lv-garden .stage.open .panel,.lv-sea .stage.open .panel,.lv-snow .stage.open .panel{transform:none;opacity:0}
+ .lv-farm .stage.open .panel>div,.lv-jungle .stage.open .panel>div{transform:none;opacity:0}
+ .panel.two>div{transition:opacity .5s}
+ .lvcard,.lvcard.shake{animation:none}
 }
 </style>
 </head>
-<body>
+<body class="lv-house">
 <div id="world">
  <div class="sky"></div><div class="sky evening"></div><div class="sky night"></div>
  <div class="stars" id="stars"></div>
  <div class="sun"></div><div class="moon"></div>
  <div class="cloud c1"></div><div class="cloud c2"></div>
+ <div class="fx-layer" id="ambient"></div>
+ <div class="scenery" id="scenery"></div>
  <div class="grass"></div>
- <div class="stage" id="stage">
+ <div class="stage" id="stage"></div>
+ <div class="row" id="row"></div>
+ <div class="banner" id="banner">This is <span id="bart">a</span> <b id="bname">DOG</b>!</div>
+</div>
+<div class="fx" id="fx"></div>
+<div class="corner" id="corner"></div>
+<svg class="ring" id="ring" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="24"/></svg>
+<div class="homebtn" id="homebtn" aria-label="Home (hold)"><svg viewBox="0 0 64 64" aria-hidden="true"><circle class="hring" cx="32" cy="32" r="28"/><path d="M18 33 L32 20 L46 33 M22 30 V45 H42 V30" fill="none" stroke="#3b2a20" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/></svg></div>
+<div id="home"><div class="grid" id="grid"></div></div>
+<div class="fade" id="fade"></div>
+<div class="menu" id="menu">
+ <div class="card">
+  <h2>Grown-up corner</h2>
+  <div class="opt"><span>Animal sounds</span><button id="optSound"></button></div>
+  <div class="opt"><span>Voice</span><button id="optVoice"></button></div>
+  <div class="opt" id="rowMusic"><span>Background music</span><button id="optMusic"></button></div>
+  <div class="opt"><span>Animals per session</span><div class="seg" id="optLen"><button data-n="5">5</button><button data-n="10">10</button><button data-n="20">20</button></div></div>
+  <div class="actions"><button id="btnClose">Back to game</button><button id="btnHome">All levels</button><button class="primary" id="btnRestart">Start over</button></div>
+  <div class="credit">Tip: turn on Guided Access (Settings, Accessibility) so she stays in the game. To go back to the levels, hold the round house button (top right) for 2 seconds. Sounds and music from Pixabay.</div>
+ </div>
+</div>
+<template id="stage-house">
   <!--HOUSE_SVG-->
   <div class="doorway">
    <div class="animal" id="animal"></div>
@@ -157,26 +273,56 @@ body.is-evening .panel.wiggle{animation-duration:.9s}
     <!--PANEL_SVG-->
     <div class="lock" id="lock"><!--LOCK_SVG--></div>
    </div>
-   <div class="hint" id="hint"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" fill="#fff8" stroke="#fff" stroke-width="5"/><path d="M44 74 V40 a6 6 0 0 1 12 0 V58 l12 3 a7 7 0 0 1 5 8 L70 82 H46 Z" fill="#fff" stroke="#3b2a20" stroke-width="4" stroke-linejoin="round"/></svg></div>
+   <!--HINT-->
   </div>
- </div>
- <div class="row" id="row"></div>
- <div class="banner" id="banner">This is a <b id="bname">DOG</b>!</div>
-</div>
-<div class="fx" id="fx"></div>
-<div class="corner" id="corner"></div>
-<svg class="ring" id="ring" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="24"/></svg>
-<div class="menu" id="menu">
- <div class="card">
-  <h2>Grown-up corner</h2>
-  <div class="opt"><span>Animal sounds</span><button id="optSound"></button></div>
-  <div class="opt"><span>Voice</span><button id="optVoice"></button></div>
-  <div class="opt" id="rowMusic"><span>Background music</span><button id="optMusic"></button></div>
-  <div class="opt"><span>Animals per session</span><div class="seg" id="optLen"><button data-n="5">5</button><button data-n="10">10</button><button data-n="20">20</button></div></div>
-  <div class="actions"><button id="btnClose">Back to game</button><button class="primary" id="btnRestart">Start over</button></div>
-  <div class="credit">Tip: turn on Guided Access (Settings, Accessibility) so she stays in the game. Sounds and music from Pixabay.</div>
- </div>
-</div>
+</template>
+<template id="stage-garden">
+  <div class="doorway">
+   <div class="animal" id="animal"></div>
+   <div class="panel full" id="panel"><!--SCENE:bush--></div>
+   <!--HINT-->
+  </div>
+</template>
+<template id="stage-farm">
+  <!--SCENE:barn:house-->
+  <div class="doorway">
+   <div class="animal" id="animal"></div>
+   <div class="paws"></div>
+   <div class="panel two" id="panel"><div class="door-l"><!--SCENE:barn-door-l--></div><div class="door-r"><!--SCENE:barn-door-r--></div></div>
+   <div class="lock mid" id="lock"><!--LOCK_SVG--></div>
+   <!--HINT-->
+  </div>
+</template>
+<template id="stage-sea">
+  <!--SCENE:chest-back:house-->
+  <div class="doorway">
+   <div class="animal" id="animal"></div>
+   <div class="full front"><!--SCENE:chest-front--></div>
+   <div class="panel full" id="panel"><!--SCENE:chest-lid--></div>
+   <div class="lock" id="lock"><!--LOCK_SVG--></div>
+   <!--HINT-->
+  </div>
+</template>
+<template id="stage-snow">
+  <!--SCENE:igloo:house-->
+  <div class="doorway">
+   <div class="animal" id="animal"></div>
+   <div class="paws"></div>
+   <div class="panel" id="panel"><!--SCENE:igloo-door--></div>
+   <!--HINT-->
+  </div>
+</template>
+<template id="stage-jungle">
+  <!--SCENE:tree:house-->
+  <div class="doorway">
+   <div class="animal" id="animal"></div>
+   <div class="paws"></div>
+   <div class="panel two" id="panel"><div class="door-l"><!--SCENE:tree-leaves-l--></div><div class="door-r"><!--SCENE:tree-leaves-r--></div></div>
+   <!--HINT-->
+  </div>
+</template>
+<!--BG_TEMPLATES-->
+<!--HOME_CARDS-->
 <!--ANIMAL_TEMPLATES-->
 <script>
 const SOUNDS = /*SOUNDS_JSON*/{};
@@ -184,11 +330,29 @@ const SOUNDS = /*SOUNDS_JSON*/{};
 <script>
 (function(){
 "use strict";
-const ANIMALS=["dog","cat","cow","duck","sheep","pig","horse","chicken","lion","elephant"];
-const FAVS=["dog","cat"];
+/* ---------- levels ---------- */
+const LEVELS=[
+ {id:"house",animals:["dog","cat","cow","duck","sheep","pig","horse","chicken","lion","elephant"],music:"music",shake:["door_knock",.8],who:"say_knock",
+  open:[["lock_click",0,1],["door_creak",300,.9],["reveal_chime",900,.8]],mascot:"dog"},
+ {id:"garden",animals:["dog","cat","bunny","bird","frog","squirrel","mouse","hedgehog","ladybug","duck"],music:"music_garden",shake:["rustle",.9],who:"say_who_bush",
+  open:[["rustle",0,1],["pop_cartoon",300,.9],["reveal_chime",900,.8]],mascot:"bunny"},
+ {id:"farm",animals:["cow","pig","horse","sheep","goat","donkey","rooster","turkey","goose","chick"],music:"music_farm",shake:["door_knock",.8],who:"say_who_barn",
+  open:[["lock_click",0,1],["door_creak",300,.9],["reveal_chime",900,.8]],mascot:"goat"},
+ {id:"sea",animals:["fish","octopus","crab","turtle","dolphin","whale","seal","starfish","seahorse","otter"],music:"music_sea",shake:["chest_rattle",1],who:"say_who_chest",
+  open:[["lock_click",0,1],["chest_open",300,.8],["bubbles",900,.8]],mascot:"octopus"},
+ {id:"snow",animals:["penguin","polarbear","walrus","fox","reindeer","puffin","moose","owl","bunny","dog"],music:"music_snow",shake:["jingle",1],who:"say_who_igloo",
+  open:[["ice_pop",0,1],["boing",300,.8],["reveal_chime",900,.8]],mascot:"penguin"},
+ {id:"jungle",animals:["monkey","parrot","toucan","giraffe","zebra","hippo","panda","koala","sloth","elephant"],music:"music_jungle",shake:["leaves",1],who:"say_who_tree",
+  open:[["leaves",0,1],["slide_up",300,.8],["reveal_chime",900,.8]],mascot:"monkey"}
+];
+const ALL_ANIMALS=[...new Set(LEVELS.flatMap(l=>l.animals))];
+const NAMES={polarbear:"POLAR BEAR"};
+const FAVS_ALL=["dog","cat"];
+let L=LEVELS[0],ANIMALS=L.animals,FAVS=FAVS_ALL.filter(a=>ANIMALS.includes(a));
 const DOORS=[["#4fb3ff","#2f8fdd"],["#7ed36b","#4fae45"],["#b58cf0","#8f63d6"],["#ffa94d","#e5832a"],["#ff8fb7","#e0648f"]];
 const $=id=>document.getElementById(id);
-const stage=$("stage"),panel=$("panel"),lock=$("lock"),animalEl=$("animal"),banner=$("banner"),fx=$("fx"),hint=$("hint");
+const stage=$("stage"),banner=$("banner"),fx=$("fx");
+let panel,lock,animalEl,hint;
 const reduce=matchMedia("(prefers-reduced-motion: reduce)");
 
 /* ---------- settings ---------- */
@@ -196,18 +360,31 @@ const S=Object.assign({sound:true,voice:true,music:true,len:10},(()=>{try{return
 function saveS(){try{localStorage.setItem("peekaboo-settings",JSON.stringify(S))}catch(e){}}
 
 /* ---------- audio ---------- */
-let ctx=null,master=null;const buf={};let unlocked=false;
+let ctx=null,master=null;const buf={};const decoding={};let unlocked=false;
 try{if(navigator.audioSession)navigator.audioSession.type="playback"}catch(e){}
 function b64(s){const bin=atob(s),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return u.buffer}
+function decode(k){ // decode one sound once; music is decoded only for the level being played
+  if(!ctx||buf[k]||decoding[k]||!SOUNDS[k])return;
+  decoding[k]=true;
+  const done=b=>{buf[k]=b;decoding[k]=false;if(k===wantMusic)startMusic()};
+  try{const p=ctx.decodeAudioData(b64(SOUNDS[k]),done,()=>{decoding[k]=false});if(p&&p.catch)p.catch(()=>{decoding[k]=false})}catch(e){decoding[k]=false}
+}
+function levelSounds(lv){
+  const s=lv.animals.concat(lv.animals.map(a=>"say_"+a),[lv.shake[0],lv.who,"lock_click","reveal_chime"],lv.open.map(o=>o[0]));
+  return s;
+}
+function loadLevelAudio(lv){
+  if(!ctx)return;
+  levelSounds(lv).forEach(decode);
+  ["say_goodnight"].concat(LEVELS.map(l=>"lvl_"+l.id)).forEach(decode);
+  for(const l of LEVELS){if(l.music!==lv.music&&buf[l.music]&&l.music!==wantMusic)delete buf[l.music]}
+  decode(lv.music);
+}
 function initAudio(){
   if(ctx)return;
   const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
   ctx=new AC();master=ctx.createGain();master.gain.value=1;master.connect(ctx.destination);
-  for(const k in SOUNDS){
-    const data=b64(SOUNDS[k]);
-    const done=b=>{buf[k]=b};
-    try{const p=ctx.decodeAudioData(data,done,()=>{});if(p&&p.catch)p.catch(()=>{})}catch(e){}
-  }
+  loadLevelAudio(L);
 }
 function unlock(){
   initAudio();if(!ctx)return;
@@ -219,25 +396,28 @@ function unlock(){
 }
 const live=new Set();
 function play(name,vol){ // returns duration in seconds (0 if not playable)
-  if(!ctx||!buf[name])return buf[name]?buf[name].duration:0;
-  const isVoice=name.startsWith("say_"),isAnimal=ANIMALS.includes(name);
+  if(!ctx||!buf[name]){decode(name);return buf[name]?buf[name].duration:0}
+  const isVoice=name.startsWith("say_")||name.startsWith("lvl_"),isAnimal=ALL_ANIMALS.includes(name);
   const dur=buf[name].duration;
   if((isVoice&&!S.voice)||(isAnimal&&!S.sound))return dur;
   const s=ctx.createBufferSource(),g=ctx.createGain();s.buffer=buf[name];g.gain.value=vol==null?1:vol;
   s.connect(g);g.connect(master);s.start();live.add(s);s.onended=()=>live.delete(s);
   return dur;
 }
-function dur(name,fallback){return buf[name]?buf[name].duration:fallback}
 function stopAll(){live.forEach(s=>{try{s.stop()}catch(e){}});live.clear()}
 /* background music: loops quietly, dips while animal and voice play */
-let musicSrc=null,musicGain=null;const MUSIC_VOL=1,MUSIC_DUCK=.55; // music.mp3 is mixed very low already (about -30 LUFS)
+let musicSrc=null,musicGain=null,musicName=null,wantMusic="music";const MUSIC_VOL=1,MUSIC_DUCK=.55; // music files are mixed very low already (about -30 LUFS)
 function startMusic(){
-  if(!ctx||!buf.music||musicSrc||!S.music)return;
+  if(!ctx||!unlocked||!S.music)return;
+  if(musicSrc&&musicName===wantMusic)return;
+  if(musicSrc)stopMusic(.6);
+  if(!buf[wantMusic]){decode(wantMusic);return}
+  musicName=wantMusic;
   musicGain=ctx.createGain();musicGain.gain.setValueAtTime(0,ctx.currentTime);musicGain.gain.linearRampToValueAtTime(MUSIC_VOL,ctx.currentTime+2);
-  musicSrc=ctx.createBufferSource();musicSrc.buffer=buf.music;musicSrc.loop=true;musicSrc.connect(musicGain);musicGain.connect(master);musicSrc.start();
+  musicSrc=ctx.createBufferSource();musicSrc.buffer=buf[wantMusic];musicSrc.loop=true;musicSrc.connect(musicGain);musicGain.connect(master);musicSrc.start();
 }
 function stopMusic(fade){
-  if(!musicSrc)return;const s=musicSrc,g=musicGain;musicSrc=null;musicGain=null;
+  if(!musicSrc)return;const s=musicSrc,g=musicGain;musicSrc=null;musicGain=null;musicName=null;
   const t=ctx.currentTime,f=fade||.4;g.gain.cancelScheduledValues(t);g.gain.setValueAtTime(g.gain.value,t);g.gain.linearRampToValueAtTime(0,t+f);
   try{s.stop(t+f+.05)}catch(e){}
 }
@@ -274,7 +454,7 @@ function ok(a){
 function pickAnimal(){
   if(!bag.length)refill();
   let i;
-  if(!history.length){i=bag.findIndex(a=>FAVS.includes(a))}
+  if(!history.length){i=FAVS.length?bag.findIndex(a=>FAVS.includes(a)):0}
   else{i=bag.findIndex(ok);if(i<0){i=bag.findIndex(a=>a!==history[history.length-1])}}
   if(i<0){ // bag only holds the animal we just had: start a fresh bag
     refill();i=bag.findIndex(ok);if(i<0)i=bag.findIndex(a=>a!==history[history.length-1]);
@@ -286,11 +466,11 @@ function newDoorColour(){let n;do{n=Math.random()*DOORS.length|0}while(n===doorI
   document.documentElement.style.setProperty("--door",DOORS[n][0]);document.documentElement.style.setProperty("--door-dark",DOORS[n][1])}
 
 /* ---------- state ---------- */
-let phase="wait"; // wait | busy | play | bye | night
+let phase="home"; // home | wait | busy | play | bye | night
 let round=0,met=[],current=null,replays=0;
 let timers=[];function later(ms,f){const t=setTimeout(f,ms);timers.push(t);return t}
 function clearTimers(){timers.forEach(clearTimeout);timers=[]}
-let lastInput=Date.now(),waitStart=Date.now(),wiggleCount=0,wiggleTimer=null,idleTimer=null,lastKnock=0;
+let lastInput=Date.now(),waitStart=Date.now(),wiggleCount=0,wiggleTimer=null,lastKnock=0;
 
 function svgFor(a){return document.getElementById("tpl-"+a).innerHTML}
 
@@ -300,10 +480,21 @@ function setAnimal(a){
 }
 function cls(c){animalEl.className="animal "+c}
 
-/* waiting: wiggle 0.6 s, rest 1.2 s, a knock with every wiggle */
+/* falling leaves when the jungle tree shakes */
+function leafPuff(n){
+  const r=stage.getBoundingClientRect();
+  for(let i=0;i<n;i++){
+    const d=document.createElement("div");d.className="leaf-fall";
+    d.style.left=(r.left+r.width*(.2+Math.random()*.6))+"px";d.style.top=(r.top+r.height*(.08+Math.random()*.25))+"px";
+    d.style.setProperty("--dx",((Math.random()-.5)*16)+"vmin");d.style.background=["#5cbf3d","#3fa34d","#7ed957"][i%3];
+    fx.appendChild(d);setTimeout(()=>d.remove(),1700);
+  }
+}
+
+/* waiting: wiggle 0.6 s, rest 1.2 s, a knock (or rustle, rattle, jingle) with every wiggle */
 function startWaiting(){
   phase="wait";waitStart=Date.now();stage.classList.remove("open");
-  wiggleCount=0;clearInterval(wiggleTimer);
+  wiggleCount=0;clearTimeout(wiggleTimer);
   const period=()=>document.body.classList.contains("is-evening")?2600:1800;
   const tick=()=>{
     if(phase!=="wait")return;
@@ -312,22 +503,23 @@ function startWaiting(){
     if(!reduce.matches){
       panel.classList.remove("wiggle","wiggle-hard");void panel.offsetWidth;
       panel.classList.add(hard?"wiggle-hard":"wiggle");
+      if(L.id==="jungle"&&wiggleCount%2===0)leafPuff(hard?3:2);
     }
     wiggleCount++;
     if(idle>30000)hint.classList.add("show");
-    play("door_knock",.8);lastKnock=Date.now(); // knock with every shake
+    play(L.shake[0],L.shake[1]);lastKnock=Date.now(); // a sound with every shake
     wiggleTimer=setTimeout(tick,period());
   };
   wiggleTimer=setTimeout(tick,round>0?100:700); // a new door knocks right away
 }
-function stopWaiting(){clearTimeout(wiggleTimer);panel.classList.remove("wiggle","wiggle-hard");hint.classList.remove("show")}
+function stopWaiting(){clearTimeout(wiggleTimer);if(panel)panel.classList.remove("wiggle","wiggle-hard");if(hint)hint.classList.remove("show")}
 
-/* idle watcher: 8 s knock-knock line once, 2 min goodnight */
+/* idle watcher: 8 s "who's there?" line once, 2 min goodnight */
 let saidKnock=false;
 function idleCheck(){
   const idle=Date.now()-Math.max(lastInput,waitStart);
   if(phase==="wait"){
-    if(idle>8000&&!saidKnock&&unlocked){saidKnock=true;play("door_knock",.9);lastKnock=Date.now();setTimeout(()=>{if(phase==="wait")play("say_knock")},900)}
+    if(idle>8000&&!saidKnock&&unlocked){saidKnock=true;play(L.shake[0],.9);lastKnock=Date.now();setTimeout(()=>{if(phase==="wait")play(L.who)},900)}
     if(idle>120000){goodnight();}
   }
 }
@@ -338,17 +530,18 @@ function openDoor(){
   current=pickAnimal();round++;if(!met.includes(current))met.push(current);
   setAnimal(current);
   startMusic();duck(true);
-  play("lock_click");
-  lock.classList.remove("back");void lock.offsetWidth;lock.classList.add("pop");
-  later(300,()=>{stage.classList.add("open");play("door_creak",.9)});
+  if(lock){lock.classList.remove("back");void lock.offsetWidth;lock.classList.add("pop")}
+  for(const[s,t,v]of L.open){if(t===0)play(s,v);else later(t,()=>play(s,v))}
+  if(L.id==="jungle")leafPuff(5);
+  later(300,()=>{stage.classList.add("open")});
   later(800,()=>cls("peek"));
-  later(900,()=>play("reveal_chime",.8));
   later(1300,()=>cls("out"));
   later(1500,()=>{
     const d=play(current);
     talk();
     later((d||1.4)*1000+500,()=>{
-      $("bname").textContent=current.toUpperCase();
+      const name=NAMES[current]||current.toUpperCase();
+      $("bname").textContent=name;$("bart").textContent=/^[AEIOU]/.test(name)?"an":"a";
       banner.classList.add("show");
       const v=play("say_"+current);
       bounce();
@@ -368,11 +561,11 @@ function goodbye(){
   later(900,()=>cls("leave"));
   later(1300,()=>{stage.classList.remove("open")});
   later(1800,()=>{
-    lock.classList.remove("pop");void lock.offsetWidth;lock.classList.add("back");play("lock_click",.5);
+    if(lock){lock.classList.remove("pop");void lock.offsetWidth;lock.classList.add("back");play("lock_click",.5)}
     animalEl.innerHTML="";animalEl.className="animal";
     if(round>=S.len){later(700,goodnight);return}
     if(round>=S.len-2)document.body.classList.add("is-evening");
-    later(200,()=>{newDoorColour();startWaiting()});
+    later(200,()=>{if(L.id==="house")newDoorColour();startWaiting()});
   });
 }
 
@@ -396,23 +589,26 @@ function tapAnimal(){
 }
 
 /* ---------- goodnight ---------- */
+let nightTimers=[];
 function goodnight(){
   if(phase==="night")return;
   phase="night";clearTimers();stopWaiting();stopAll();duck(true);banner.classList.remove("show");
   stage.classList.remove("open");animalEl.innerHTML="";
   document.body.classList.add("is-evening");
   const row=$("row");row.innerHTML="";
-  const list=met.length?met:["dog","cat"];
-  setTimeout(()=>{
+  const list=met.length?met:ANIMALS.slice(0,2);
+  const nt=(ms,f)=>nightTimers.push(setTimeout(f,ms));
+  nt(1500,()=>{
     document.body.classList.add("is-night");
     list.forEach((a,i)=>{
       const d=document.createElement("div");d.className="mini";d.style.width="min("+Math.min(18,90/list.length).toFixed(1)+"vw,22vh)";d.innerHTML=svgFor(a);row.appendChild(d);
-      setTimeout(()=>d.classList.add("up"),300+i*220);
+      nt(300+i*220,()=>d.classList.add("up"));
     });
     const after=300+list.length*220+500;
-    setTimeout(()=>{if(phase!=="night")return;const v=play("say_goodnight");setTimeout(()=>{if(phase==="night")lullaby()},(v||2.3)*1000+400)},after);
-    setTimeout(()=>{if(phase!=="night")return;row.querySelectorAll(".mini").forEach(m=>{m.classList.remove("up");m.classList.add("sleep")});zzz()},after+3500);
-  },1500);
+    nt(after,()=>{if(phase!=="night")return;const v=play("say_goodnight");nt((v||2.3)*1000+400,()=>{if(phase==="night")lullaby()})});
+    nt(after+3500,()=>{if(phase!=="night")return;row.querySelectorAll(".mini").forEach(m=>{m.classList.remove("up");m.classList.add("sleep")});zzz()});
+    nt(after+16000,()=>{if(phase==="night")homebtn.classList.add("glow")});
+  });
 }
 function zzz(){
   if(phase!=="night")return;
@@ -420,7 +616,7 @@ function zzz(){
   const m=minis[Math.random()*minis.length|0],r=m.getBoundingClientRect();
   const z=document.createElement("div");z.className="zzz";z.textContent="z";z.style.left=(r.left+r.width*.6)+"px";z.style.top=(r.top)+"px";
   fx.appendChild(z);setTimeout(()=>z.remove(),3100);
-  setTimeout(zzz,1400);
+  nightTimers.push(setTimeout(zzz,1400));
 }
 function twinkle(x,y){
   const t=document.createElement("div");t.className="twinkle";t.style.left=x+"px";t.style.top=y+"px";
@@ -434,18 +630,71 @@ function sparkle(x,y){
   fx.appendChild(s);setTimeout(()=>s.remove(),700);
 }
 
+/* ---------- levels: build the stage, background and ambience ---------- */
+function buildStage(lv){
+  stage.innerHTML=$("stage-"+lv.id).innerHTML;
+  panel=$("panel");lock=$("lock");animalEl=$("animal");hint=$("hint");
+  const bg=$("bg-"+lv.id);$("scenery").innerHTML=bg?bg.innerHTML:"";
+  const amb=$("ambient");amb.innerHTML="";
+  if(lv.id==="sea"){for(let i=0;i<14;i++){const b=document.createElement("i");b.className="bubble";const s=1.5+Math.random()*3.5;b.style.width=b.style.height=s+"vmin";b.style.left=Math.random()*100+"%";b.style.animationDuration=(7+Math.random()*8)+"s";b.style.animationDelay=(-Math.random()*15)+"s";amb.appendChild(b)}}
+  if(lv.id==="snow"){for(let i=0;i<34;i++){const f=document.createElement("i");f.className="flake";const s=.8+Math.random()*1.6;f.style.width=f.style.height=s+"vmin";f.style.left=Math.random()*104+"%";f.style.animationDuration=(8+Math.random()*9)+"s";f.style.animationDelay=(-Math.random()*17)+"s";f.style.opacity=.6+Math.random()*.4;amb.appendChild(f)}}
+}
+function enterLevel(id){
+  const lv=LEVELS.find(l=>l.id===id)||LEVELS[0];
+  L=lv;ANIMALS=lv.animals;FAVS=FAVS_ALL.filter(a=>ANIMALS.includes(a));
+  document.body.className="lv-"+lv.id+" in-level";
+  homebtn.classList.remove("glow");
+  buildStage(lv);
+  wantMusic=lv.music;loadLevelAudio(lv);
+  restart(true);
+}
+function goHome(){
+  clearTimers();stopWaiting();stopAll();nightTimers.forEach(clearTimeout);nightTimers=[];
+  phase="home";banner.classList.remove("show");$("row").innerHTML="";
+  wantMusic="music";startMusic();if(musicGain)duck(false);
+  const f=$("fade");f.classList.add("on");
+  setTimeout(()=>{document.body.className="lv-"+L.id;$("home").classList.remove("hide");f.classList.remove("on");homeWiggle()},350);
+}
+
+/* ---------- home screen ---------- */
+let homeTimer=null,homeIdx=0;
+function homeWiggle(){
+  clearTimeout(homeTimer);
+  if(phase!=="home")return;
+  const cards=$("grid").querySelectorAll(".lvcard");
+  const c=cards[homeIdx++%cards.length];
+  if(!reduce.matches){c.classList.remove("shake");void c.offsetWidth;c.classList.add("shake");setTimeout(()=>c.classList.remove("shake"),750)}
+  homeTimer=setTimeout(homeWiggle,1500);
+}
+function pickLevel(card,x,y){
+  if(phase!=="home"||card.classList.contains("go"))return;
+  phase="busy";clearTimeout(homeTimer);
+  sparkle(x,y);card.classList.add("go");
+  const id=card.dataset.lv;
+  play("lvl_"+id);
+  setTimeout(()=>{
+    const f=$("fade");f.classList.add("on");
+    setTimeout(()=>{$("home").classList.add("hide");card.classList.remove("go");enterLevel(id);f.classList.remove("on")},380);
+  },900);
+}
+(function(){
+  const g=$("grid");
+  LEVELS.forEach(l=>{const b=document.createElement("button");b.className="lvcard";b.dataset.lv=l.id;b.setAttribute("aria-label",l.id);b.innerHTML=$("card-"+l.id).innerHTML;b.style.setProperty("--bg",b.firstElementChild.dataset.bg||"#bfe8ff");g.appendChild(b)});
+})();
+
 /* ---------- input: whole screen, debounced, multi-touch = one tap ---------- */
 let lastTap=0;
 function onTap(e){
   if(menuOpen)return;
   const now=Date.now();
   unlock();
-  if(e.target===corner)return;
+  if(e.target===corner||homebtn.contains(e.target))return;
   lastInput=now;
   if(now-lastTap<400)return;
   lastTap=now;
   const x=e.clientX,y=e.clientY;
   requestWake();startMusic();
+  if(phase==="home"){const c=e.target.closest&&e.target.closest(".lvcard");if(c)pickLevel(c,x,y);else sparkle(x,y);return}
   if(phase==="wait"){openDoor();return}
   if(phase==="night"){twinkle(x,y);return}
   if(phase==="play"&&hitsAnimal(x,y)){tapAnimal();sparkle(x,y);return}
@@ -465,6 +714,11 @@ document.addEventListener("visibilitychange",()=>{
   else{stopAll();stopMusic(.1)}
 });
 
+/* ---------- home button: hold 2 s (a quick toddler tap does nothing) ---------- */
+const homebtn=$("homebtn");let homeHold=null;
+homebtn.addEventListener("pointerdown",e=>{e.stopPropagation();unlock();homebtn.classList.add("hold");homeHold=setTimeout(()=>{homebtn.classList.remove("hold");goHome()},2000)});
+["pointerup","pointercancel","pointerleave"].forEach(ev=>homebtn.addEventListener(ev,()=>{clearTimeout(homeHold);homebtn.classList.remove("hold")}));
+
 /* ---------- grown-up corner: hold 3 s ---------- */
 const corner=$("corner"),ring=$("ring"),menu=$("menu");let holdT=null,menuOpen=false;
 corner.addEventListener("pointerdown",e=>{e.stopPropagation();ring.classList.add("on");holdT=setTimeout(openMenu,3000)});
@@ -482,26 +736,27 @@ $("optVoice").onclick=()=>{S.voice=!S.voice;saveS();paintMenu()};
 $("optMusic").onclick=()=>{S.music=!S.music;saveS();paintMenu();if(S.music)startMusic();else stopMusic(.5)};
 $("optLen").querySelectorAll("button").forEach(b=>b.onclick=()=>{S.len=+b.dataset.n;saveS();paintMenu()});
 $("btnClose").onclick=closeMenu;
-$("btnRestart").onclick=()=>{closeMenu();restart()};
+$("btnHome").onclick=()=>{closeMenu();if(phase!=="home")goHome()};
+$("btnRestart").onclick=()=>{closeMenu();if(phase==="home")return;restart()};
 menu.addEventListener("pointerdown",e=>e.stopPropagation());
 
-function restart(){
-  clearTimers();stopWaiting();stopAll();
+function restart(fresh){
+  clearTimers();stopWaiting();stopAll();nightTimers.forEach(clearTimeout);nightTimers=[];
   phase="busy";round=0;met=[];history=[];bag=[];saidKnock=false;
-  document.body.classList.remove("is-evening","is-night");
+  document.body.classList.remove("is-evening","is-night");homebtn.classList.remove("glow");
   $("row").innerHTML="";animalEl.innerHTML="";animalEl.className="animal";banner.classList.remove("show");
-  stage.classList.remove("open");lock.classList.remove("pop");
-  newDoorColour();lastInput=Date.now();
-  setTimeout(()=>{startWaiting();if(unlocked){startMusic();duck(false)}},400);
+  stage.classList.remove("open");if(lock)lock.classList.remove("pop");
+  if(L.id==="house")newDoorColour();lastInput=Date.now();
+  setTimeout(()=>{startWaiting();if(unlocked){startMusic();duck(false)}},fresh?600:400);
 }
 
 /* stars for the night sky */
 (function(){const s=$("stars");for(let i=0;i<40;i++){const d=document.createElement("i");d.style.left=Math.random()*100+"%";d.style.top=Math.random()*60+"%";d.style.animationDelay=(Math.random()*3)+"s";s.appendChild(d)}})();
 
-/* go */
-initAudio();doorIdx=0;startWaiting();setInterval(idleCheck,1000);
+/* go: start on the home screen with all six levels */
+buildStage(LEVELS[0]);initAudio();doorIdx=0;homeWiggle();setInterval(idleCheck,1000);
 if("serviceWorker" in navigator&&location.protocol==="https:"){navigator.serviceWorker.register("sw.js").catch(()=>{})}
-window.__peekaboo={pickAnimal,get history(){return history},openDoor,goodnight,restart,get phase(){return phase}};
+window.__peekaboo={pickAnimal,get history(){return history},openDoor,goodnight,restart,enterLevel,goHome,get phase(){return phase},get level(){return L.id},LEVELS,get decoded(){return Object.keys(buf)}};
 })();
 </script>
 </body>

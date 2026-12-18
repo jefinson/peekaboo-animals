@@ -2,8 +2,7 @@
 <rect width="512" height="512" fill="#bfe8ff"/>
 <rect x="0" y="420" width="512" height="92" fill="#7ed957"/>
 <path d="M96 470 V250 A160 160 0 0 1 416 250 V470 Z" fill="#2e1f17" stroke="#3b2a20" stroke-width="10"/>
-<g transform="translate(76 110) scale(0.9)">
-  <g stroke="#3b2a20" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+<g transform="translate(76 110) scale(0.9)"><g stroke="#3b2a20" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
     <path d="M285 330 Q345 300 340 240" fill="none" stroke-width="22"/>
     <path d="M285 330 Q345 300 340 240" fill="none" stroke="#e0a25e" stroke-width="10"/>
     <ellipse cx="200" cy="300" rx="92" ry="80" fill="#e0a25e"/>
@@ -35,6 +34,5 @@
     <path d="M262 292 Q300 270 318 222" fill="none" stroke-width="36"/>
     <path d="M262 292 Q300 270 318 222" fill="none" stroke="#e0a25e" stroke-width="22"/>
     <circle cx="320" cy="214" r="22" fill="#e0a25e" stroke-width="7"/>
-  </g>
-</g>
+  </g></g>
 </svg>

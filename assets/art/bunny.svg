@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+<g stroke="#3b2a20" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+
+<circle cx="292" cy="338" r="26" fill="#ffffff"/>
+<ellipse cx="200" cy="305" rx="86" ry="74" fill="#e8e2ee"/><ellipse cx="200" cy="320" rx="48" ry="52" fill="#ffffff"/><ellipse cx="160" cy="372" rx="30" ry="18" fill="#ffffff"/><ellipse cx="240" cy="372" rx="30" ry="18" fill="#ffffff"/>
+<ellipse cx="160" cy="70" rx="26" ry="66" fill="#e8e2ee" transform="rotate(-12 160 70)"/>
+<ellipse cx="240" cy="70" rx="26" ry="66" fill="#e8e2ee" transform="rotate(12 240 70)"/>
+<ellipse cx="160" cy="74" rx="12" ry="46" fill="#ffb3c4" stroke="none" transform="rotate(-12 160 74)"/>
+<ellipse cx="240" cy="74" rx="12" ry="46" fill="#ffb3c4" stroke="none" transform="rotate(12 240 74)"/>
+<circle cx="200" cy="175" r="82" fill="#e8e2ee"/>
+<ellipse cx="200" cy="208" rx="44" ry="32" fill="#ffffff"/>
+<rect x="190" y="222" width="20" height="18" rx="4" fill="#ffffff" stroke-width="5"/>
+<path d="M200 208 V216 Q193.0 230 186 218 M200 216 Q207.0 230 214 218" fill="none" stroke-width="6"/>
+<path d="M188 196 Q200 190 212 196 Q206 208 200 208 Q194 208 188 196 Z" fill="#ff7a9a" stroke-width="5"/>
+<circle cx="165" cy="160" r="15" fill="#3b2a20"/><circle cx="235" cy="160" r="15" fill="#3b2a20"/>
+<g stroke-width="4" fill="none"><path d="M170 210 L130 202 M170 220 L130 226"/><path d="M230 210 L270 202 M230 220 L270 226"/></g>
+
+</g>
+<g fill="#ffffff" stroke="none"><circle cx="170.1" cy="154.9" r="5.5"/><circle cx="240.1" cy="154.9" r="5.5"/></g><g fill="#ff9aa8" opacity="0.6" stroke="none"><circle cx="140" cy="200" r="12"/><circle cx="260" cy="200" r="12"/></g>
+<g class="wave-arm" opacity="0" stroke="#3b2a20" stroke-linecap="round" stroke-linejoin="round">
+<path d="M262 292 Q300 270 318 222" fill="none" stroke-width="36"/><path d="M262 292 Q300 270 318 222" fill="none" stroke="#e8e2ee" stroke-width="22"/><circle cx="320" cy="214" r="22" fill="#e8e2ee" stroke-width="7"/>
+</g>
+</svg>

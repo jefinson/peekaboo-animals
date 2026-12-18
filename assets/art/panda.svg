@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+<g stroke="#3b2a20" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+
+<path d="M290 380 L330 150" fill="none" stroke-width="24"/><path d="M290 380 L330 150" fill="none" stroke="#7ed957" stroke-width="12"/>
+<path d="M326 175 Q360 160 370 140 Q340 145 327 165 Z" fill="#7ed957"/>
+<ellipse cx="200" cy="300" rx="92" ry="78" fill="#2f2f3a"/>
+<ellipse cx="200" cy="310" rx="62" ry="60" fill="#ffffff"/>
+<ellipse cx="156" cy="372" rx="30" ry="18" fill="#2f2f3a"/><ellipse cx="244" cy="372" rx="30" ry="18" fill="#2f2f3a"/>
+<circle cx="125" cy="100" r="32" fill="#2f2f3a"/><circle cx="275" cy="100" r="32" fill="#2f2f3a"/>
+<circle cx="200" cy="168" r="88" fill="#ffffff"/>
+<ellipse cx="160" cy="160" rx="24" ry="32" fill="#2f2f3a" transform="rotate(30 160 160)"/>
+<ellipse cx="240" cy="160" rx="24" ry="32" fill="#2f2f3a" transform="rotate(-30 240 160)"/>
+<ellipse cx="200" cy="200" rx="16" ry="11" fill="#2f2f3a"/>
+<path d="M200 208 V216 Q193.5 229 187 218 M200 216 Q206.5 229 213 218" fill="none" stroke-width="6"/>
+<circle cx="163" cy="158" r="11" fill="#ffffff" stroke="none"/><circle cx="237" cy="158" r="11" fill="#ffffff" stroke="none"/>
+<circle cx="165" cy="160" r="7" fill="#3b2a20" stroke="none"/><circle cx="235" cy="160" r="7" fill="#3b2a20" stroke="none"/>
+
+</g>
+<g fill="#ff9aa8" opacity="0.6" stroke="none"><circle cx="135" cy="205" r="12"/><circle cx="265" cy="205" r="12"/></g>
+<g class="wave-arm" opacity="0" stroke="#3b2a20" stroke-linecap="round" stroke-linejoin="round">
+<path d="M262 292 Q300 270 318 222" fill="none" stroke-width="36"/><path d="M262 292 Q300 270 318 222" fill="none" stroke="#2f2f3a" stroke-width="22"/><circle cx="320" cy="214" r="22" fill="#2f2f3a" stroke-width="7"/>
+</g>
+</svg>
