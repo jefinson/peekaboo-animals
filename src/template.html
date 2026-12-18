@@ -174,7 +174,7 @@ body.is-evening .panel.wiggle{animation-duration:.9s}
   <div class="opt" id="rowMusic"><span>Background music</span><button id="optMusic"></button></div>
   <div class="opt"><span>Animals per session</span><div class="seg" id="optLen"><button data-n="5">5</button><button data-n="10">10</button><button data-n="20">20</button></div></div>
   <div class="actions"><button id="btnClose">Back to game</button><button class="primary" id="btnRestart">Start over</button></div>
-  <div class="credit">Tip: turn on Guided Access (Settings, Accessibility) so she stays in the game. Door creak "Wood Creak" by TimPryor (freesound, CC BY 3.0). Other sounds from Pixabay.</div>
+  <div class="credit">Tip: turn on Guided Access (Settings, Accessibility) so she stays in the game. Sounds and music from Pixabay.</div>
  </div>
 </div>
 <!--ANIMAL_TEMPLATES-->
@@ -230,9 +230,9 @@ function play(name,vol){ // returns duration in seconds (0 if not playable)
 function dur(name,fallback){return buf[name]?buf[name].duration:fallback}
 function stopAll(){live.forEach(s=>{try{s.stop()}catch(e){}});live.clear()}
 /* background music: loops quietly, dips while animal and voice play */
-let musicSrc=null,musicGain=null;const MUSIC_VOL=.35,MUSIC_DUCK=.12;
+let musicSrc=null,musicGain=null;const MUSIC_VOL=1,MUSIC_DUCK=.55; // music.mp3 is mixed very low already (about -30 LUFS)
 function startMusic(){
-  if(!ctx||!buf.music||musicSrc||!S.music||phase==="night")return;
+  if(!ctx||!buf.music||musicSrc||!S.music)return;
   musicGain=ctx.createGain();musicGain.gain.setValueAtTime(0,ctx.currentTime);musicGain.gain.linearRampToValueAtTime(MUSIC_VOL,ctx.currentTime+2);
   musicSrc=ctx.createBufferSource();musicSrc.buffer=buf.music;musicSrc.loop=true;musicSrc.connect(musicGain);musicGain.connect(master);musicSrc.start();
 }
@@ -398,7 +398,7 @@ function tapAnimal(){
 /* ---------- goodnight ---------- */
 function goodnight(){
   if(phase==="night")return;
-  phase="night";clearTimers();stopWaiting();stopAll();stopMusic(2);banner.classList.remove("show");
+  phase="night";clearTimers();stopWaiting();stopAll();duck(true);banner.classList.remove("show");
   stage.classList.remove("open");animalEl.innerHTML="";
   document.body.classList.add("is-evening");
   const row=$("row");row.innerHTML="";
@@ -492,7 +492,7 @@ function restart(){
   $("row").innerHTML="";animalEl.innerHTML="";animalEl.className="animal";banner.classList.remove("show");
   stage.classList.remove("open");lock.classList.remove("pop");
   newDoorColour();lastInput=Date.now();
-  setTimeout(()=>{startWaiting();if(unlocked)startMusic()},400);
+  setTimeout(()=>{startWaiting();if(unlocked){startMusic();duck(false)}},400);
 }
 
 /* stars for the night sky */

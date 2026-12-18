@@ -72,12 +72,6 @@
   "licence": "CC0"
  },
  {
-  "file": "door_creak.mp3",
-  "source": "Wood Creak by TimPryor (Freesound 188606)",
-  "url": "https://freesound.org/people/TimPryor/sounds/188606/",
-  "licence": "CC BY 3.0 (credit: TimPryor)"
- },
- {
   "file": "lock_click.mp3",
   "source": "Synthesized for this game",
   "url": "",
@@ -88,5 +82,17 @@
   "source": "Synthesized for this game",
   "url": "",
   "licence": "Ours"
+ },
+ {
+  "file": "door_creak.mp3",
+  "source": "Opening Door by DRAGON-STUDIO (cartoon door, replaces the old creak)",
+  "url": "https://pixabay.com/sound-effects/film-special-effects-opening-door-450444/",
+  "licence": "Pixabay Content License (no attribution required)"
+ },
+ {
+  "file": "music.mp3",
+  "source": "Cute Music by danyvin, cut to a seamless 90 s loop",
+  "url": "https://pixabay.com/music/happy-childrens-tunes-cute-music-635209/",
+  "licence": "Pixabay Content License (no attribution required)"
  }
 ]
